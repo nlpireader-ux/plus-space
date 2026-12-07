@@ -39,6 +39,8 @@
   #home::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(15,27,45,.85) 0%,rgba(15,27,45,.5) 45%,rgba(15,27,45,.12) 100%)}
   .home-inner{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(28px,5vh,60px) clamp(32px,5vw,80px)}
   .brand{display:flex;align-items:center;gap:14px;font-size:clamp(14px,1.6vw,18px);letter-spacing:.12em;opacity:.85}
+  .brand{opacity:1}
+  .brand-logo{height:clamp(30px,4.2vw,46px);width:auto;display:block;filter:drop-shadow(0 2px 10px rgba(10,20,60,.35));-webkit-user-drag:none}
   .brand .dot{width:14px;height:14px;border-radius:50%;background:var(--teal);box-shadow:22px 0 0 var(--coral),44px 0 0 var(--gold);margin-right:48px}
   .hero-text{margin:auto 0;width:min(52vw,720px);align-self:flex-start}
   #h-tag span{display:block;white-space:nowrap;width:max-content;max-width:none}
@@ -230,76 +232,21 @@
   .exp-card p{margin-top:12px;font-size:clamp(16px,1.6vw,19px);line-height:1.8;opacity:.85}
   .exp-go{margin-top:22px;display:inline-flex;align-items:center;gap:12px;background:var(--teal);color:var(--ink);font-weight:800;font-size:20px;padding:16px 30px;border-radius:999px;box-shadow:0 8px 24px rgba(31,181,168,.35)}
   .exp-go:active{transform:scale(.97)}
+  .exp-card{position:relative;isolation:isolate}
+  .exp-bg{position:absolute;inset:0;z-index:-1;display:flex;gap:10px;padding:0 10px;transform:rotate(-6deg) scale(1.25);opacity:.55;pointer-events:none}
+  .exp-col{flex:1;min-width:0;overflow:hidden}
+  .exp-col>div{display:flex;flex-direction:column;gap:10px;animation:expUp var(--d) linear infinite}
+  .exp-col.dn>div{animation-name:expDn}
+  .exp-col img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;filter:saturate(.9)}
+  @keyframes expUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+  @keyframes expDn{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+  .exp-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(14,18,60,.92) 0%,rgba(30,30,90,.78) 45%,rgba(40,30,100,.35) 100%)}
+  .exp-txt{max-width:640px}
+  .section .exp-card{grid-template-columns:1fr !important;min-height:clamp(300px,34vw,420px)}
+
+  .fan .fcv img,.fan .fcv .gcov{width:100%;height:100%;object-fit:cover}
   .fan{position:relative;height:clamp(200px,26vw,280px)}
-  .fan img{position:absolute;bottom:0;width:clamp(110px,13vw,160px);aspect-ratio:600/860;object-fit:cover;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.45);transform-origin:bottom center}
-
-  /* ---------- 體驗共創境：模擬展件畫面 ---------- */
-  #exhibit{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;color:#fff;background:radial-gradient(circle at 20% 10%,#24507a 0%,transparent 45%),radial-gradient(circle at 85% 90%,#3a2a6b 0%,transparent 45%),#0b1626}
-  #exhibit.open{display:flex;animation:fade .3s}
-  .ex-head{display:flex;align-items:center;gap:16px;padding:18px clamp(20px,3vw,40px);flex-shrink:0}
-  .ex-head h2{font-size:clamp(22px,2.6vw,32px);font-weight:900;letter-spacing:.06em}
-  .ex-head .tag{font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
-  .ex-close{margin-left:auto;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);padding:12px 22px;border-radius:999px;font-size:18px;font-weight:700}
-  .ex-close:active{background:rgba(255,255,255,.28)}
-  .chips{display:flex;gap:10px;flex-wrap:wrap;padding:0 clamp(20px,3vw,40px) 8px;flex-shrink:0}
-  .chip{padding:10px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);font-size:17px;font-weight:700}
-  .chip.on{background:#fff;color:var(--ink);border-color:#fff}
-  .shelf-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-  .shelf{display:flex;gap:clamp(22px,3vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;padding:30px clamp(20px,4vw,60px) 20px;scrollbar-width:none}
-  .shelf::-webkit-scrollbar{display:none}
-  .book{flex:0 0 clamp(150px,17vw,220px);scroll-snap-align:center;text-align:center}
-  .book .cv{width:100%;aspect-ratio:600/860;border-radius:6px 10px 10px 6px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.5),inset 4px 0 0 rgba(0,0,0,.25);transition:transform .2s}
-  .book:active .cv{transform:translateY(-10px) scale(1.03)}
-  .book img{width:100%;height:100%;object-fit:cover}
-  .book b{display:block;margin-top:16px;font-size:clamp(16px,1.6vw,19px);line-height:1.4}
-  .book small{display:block;margin-top:4px;opacity:.65;font-size:14px}
-  .shelf-base{height:14px;margin:0 clamp(20px,4vw,60px);border-radius:7px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent)}
-  .swipe-hint{text-align:center;opacity:.6;font-size:15px;margin-top:14px}
-  .ex-foot{display:flex;align-items:center;gap:20px;padding:14px clamp(20px,3vw,40px) 20px;background:rgba(0,0,0,.25);flex-shrink:0}
-  .ex-foot .txt b{font-size:19px;display:block}
-  .ex-foot .txt span{font-size:14px;opacity:.7}
-  .mini-qr{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;opacity:.95}
-  .mini-qr .qr{width:84px;background:#fff;padding:5px;border-radius:8px}
-  .ex-foot .qrs{margin-left:auto;display:flex;gap:16px}
-
-  /* 單本書詳細 */
-  .detail{position:absolute;inset:0;display:none;flex-direction:column;background:inherit;background:#0b1626f7;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:2}
-  .detail.open{display:flex;animation:fade .25s}
-  .detail .body{flex:1;overflow-y:auto;display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center;padding:10px clamp(24px,5vw,72px) 30px}
-  .detail .big{width:clamp(220px,26vw,340px);aspect-ratio:600/860;border-radius:8px 12px 12px 8px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6)}
-  .detail .big img{width:100%;height:100%;object-fit:cover}
-  .detail .cat{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:800;font-size:15px}
-  .detail h3{font-size:clamp(30px,3.6vw,46px);font-weight:900;margin-top:14px;line-height:1.2}
-  .detail .by{margin-top:10px;opacity:.75;font-size:18px}
-  .detail .intro{margin-top:18px;font-size:clamp(17px,1.7vw,20px);line-height:1.85;opacity:.92;max-width:34em}
-  .borrow{margin-top:26px;display:flex;align-items:center;gap:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:18px 22px;max-width:520px}
-  .borrow .qr{width:clamp(120px,12vw,150px);background:#fff;padding:8px;border-radius:12px;flex-shrink:0}
-  .borrow b{font-size:20px;display:block}
-  .borrow span{font-size:15px;opacity:.75;line-height:1.6;display:block;margin-top:6px}
-
-  /* 閱讀聖誕樹：橫向畫面時影片滿版當背景，說明卡浮在左側 */
-  .gallery.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .scroll-hint{display:none}
-  .act-photos{margin-top:8px}
-  @media (orientation:landscape){
-    .ext-full .scroller{position:relative;padding:0;overflow-y:auto}
-    .ext-full .act-photos{padding:clamp(24px,4vh,44px) clamp(24px,4vw,64px) 80px}
-    .ext-full .act-photos h3.blk{margin-top:0}
-    .ext-full .scroll-hint{display:block;position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);color:#fff;font-size:15px;font-weight:700;padding:8px 18px;border-radius:999px;
-      background:rgba(20,30,80,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.4);animation:hintBob 2.4s ease-in-out infinite;pointer-events:none}
-    @keyframes hintBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,5px)}}
-    .ext-full .sec-head{display:none}
-    .ext-full .activity{position:relative;height:100%;display:block;margin:0}
-    .ext-full .act-main{position:absolute;inset:0;width:auto;height:auto;align-self:stretch;justify-self:stretch;aspect-ratio:auto;border-radius:0;box-shadow:none}
-    .ext-full .act-main::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(15,27,45,.45) 0%,rgba(15,27,45,.15) 32%,transparent 50%)}
-    .ext-full .act-hit{justify-content:flex-end;padding:22px 28px;z-index:1}
-    .ext-full .act-info{position:absolute;z-index:2;left:clamp(20px,3vw,44px);bottom:clamp(20px,3vh,40px);width:clamp(320px,30vw,420px);max-height:calc(100% - 40px);overflow:auto;
-      background:rgba(255,255,255,.82);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.7);box-shadow:0 20px 50px rgba(15,27,45,.25);padding:clamp(20px,2.4vw,32px)}
-    .ext-full .act-info::before{content:"閱讀聖誕樹活動";display:block;font-size:14px;font-weight:800;letter-spacing:.12em;color:#b8862b;margin-bottom:6px}
-    .ext-full .act-info p{font-size:17px}
-    .ext-full .act-qr{padding-top:16px}
-    .ext-full .act-qr .qr{width:clamp(110px,10vw,150px)}
-  }
+  .fan .fcv{overflow:hidden;position:absolute;bottom:0;width:clamp(110px,13vw,160px);aspect-ratio:600/860;object-fit:cover;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.45);transform-origin:bottom center}
 
   /* ---------- 燈箱 / QR 視窗 ---------- */
   .overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(8,14,24,.94)}
@@ -358,15 +305,6 @@
     .aw-qr .qr{margin:0}
     .exp-card{grid-template-columns:1fr}
     .fan{height:clamp(220px,34vw,300px)}
-    .shelf-wrap{justify-content:flex-start;overflow-y:auto}
-    .shelf{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;scroll-snap-type:none;gap:28px 24px;padding:20px clamp(20px,5vw,48px)}
-    .shelf-base,.swipe-hint{display:none}
-    .ex-foot{flex-wrap:wrap}
-    .ex-foot .qrs{margin-left:0}
-    .detail .body{grid-template-columns:1fr;justify-items:center;text-align:center;align-content:start;padding-top:20px}
-    .detail .big{width:clamp(220px,40vw,300px)}
-    .detail .intro{margin-inline:auto}
-    .borrow{margin-inline:auto;text-align:left}
 
     /* 燈箱與 QR 視窗 */
     #lightbox img{max-width:94vw;max-height:70vh}
@@ -491,6 +429,167 @@
   .section .tab.on[data-go="curator"]{background:linear-gradient(120deg,#fbcf88,#f6abc0 55%,#ea8fdc);box-shadow:0 0 22px rgba(248,165,205,.7)}
   .section .tab.on[data-go="extension"]{background:linear-gradient(120deg,#5f8dfb,#b7b2f8 60%,#f1d6f8);box-shadow:0 0 22px rgba(140,170,255,.75)}
   .section .tab:active,.section .home-btn:active{transform:scale(.96)}
+
+  /* 手機、平板的瀏海與狀態列：按鈕往下讓開，避免按不到 */
+  .topbar{padding-top:calc(14px + env(safe-area-inset-top));padding-left:max(clamp(20px,3vw,40px),env(safe-area-inset-left));padding-right:max(clamp(20px,3vw,40px),env(safe-area-inset-right))}
+  .home-inner{padding-top:calc(clamp(28px,5vh,60px) + env(safe-area-inset-top));padding-bottom:calc(clamp(28px,5vh,60px) + env(safe-area-inset-bottom))}
+  .scroller{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  #bubbles{top:env(safe-area-inset-top)}
+  .act-info .act-intro{font-weight:700;opacity:1}
+
+  /* 合作單位列表 */
+  .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pt{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:20px;background:var(--g-bg,#fff);border:1px solid var(--g-line,var(--line));
+    backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 8px 28px rgba(25,35,100,.14),inset 0 1px 0 rgba(255,255,255,.4)}
+  .pt .mo{flex:0 0 auto;min-width:58px;text-align:center;font-weight:900;font-size:16px;color:#16213b;padding:8px 10px;border-radius:999px;
+    background:linear-gradient(120deg,#fbcf88,#f6abc0 55%,#ea8fdc);box-shadow:0 0 14px rgba(248,165,205,.45)}
+  .pt-tx{min-width:0}
+  .pt-tx b{display:block;font-size:clamp(16px,1.6vw,19px);font-weight:800;line-height:1.4;color:#fff;text-shadow:0 1px 8px rgba(30,30,100,.3)}
+  .pt-tx span{display:block;margin-top:2px;font-size:15px;color:rgba(255,255,255,.82)}
+  @media (max-width:600px){.plist{grid-template-columns:1fr}}
+
+  /* 金點設計獎標章：白底小卡呈現原色標章 */
+  .section .badge{background:#fff;border-radius:18px;padding:12px;box-shadow:0 6px 20px rgba(25,35,100,.2)}
+  .section .badge img{object-fit:contain}
+
+  .gallery figcaption .credit{display:block;font-size:12px;opacity:.75;margin-top:2px}
+
+  /* =========================================================
+     體驗共創境：模擬「數位共感閱讀」電子書展件
+     ========================================================= */
+  #exhibit{position:fixed;inset:0;z-index:40;display:none;background:#000;overflow:hidden;color:#fff;justify-content:center}
+  /* 直立長條展件：寬度約為高度的 0.6，左右留黑 */
+  .xb-stage{container-type:size;position:relative;height:100%;width:min(100%,calc(100vh * .6));background:#1a0619;overflow:hidden;box-shadow:0 0 0 1px #222,0 0 60px rgba(255,90,210,.12)}
+  #exhibit.open{display:flex;animation:fade .3s}
+  .mosaic{position:absolute;inset:0;display:flex;gap:var(--gap);touch-action:none;cursor:grab}.mosaic:active{cursor:grabbing}
+  .lane{flex:1;min-width:0;height:100%;overflow:hidden;position:relative}
+  .track{will-change:transform}
+  .mgrid{display:grid;gap:var(--gap);padding:var(--gap) var(--gap) 0;grid-template-columns:repeat(var(--cols),1fr);grid-auto-rows:var(--cell);grid-auto-flow:dense}
+  .mt{position:relative;border-radius:calc(var(--cell)*.16);overflow:hidden;background:var(--bg);transition:opacity .45s ease,transform .2s}
+  .mt:active{transform:scale(.96)}
+  .mt.big{grid-column:span 2;grid-row:span 2}
+  .xb-note{margin:-4px 0 14px;font-size:clamp(13px,3.4cqw,16px);color:#ffd2f3;opacity:.9}
+  .rd-note{text-align:center;font-size:clamp(12px,3cqw,14px);color:#8a5a7e;padding:6px 8px}
+  .rd-meta{display:grid;grid-template-columns:auto 1fr;gap:.35em 1.2em;margin:0 0 1.2em;font-size:.95em}.rd-meta dt{color:#9a6a8c;font-weight:700}.rd-meta dd{margin:0}
+  .rd-text h5{font-size:1em;margin:0 0 .5em;color:#9a6a8c;letter-spacing:.1em}
+  .mt.theme{grid-column:span 3;grid-row:span 3;display:grid;place-items:center;color:#111;font-weight:500;font-size:calc(var(--cell)*.42);letter-spacing:.04em;text-align:center;line-height:1.25;padding:8%}
+  .mt.theme small{display:block;font-size:.38em;opacity:.55;letter-spacing:.2em;margin-top:.4em}
+  .mt.theme::after{content:"";position:absolute;right:8%;bottom:8%;width:38%;height:22%;border:2px solid rgba(0,0,0,.22);border-radius:6px;transform:skewX(-18deg) rotate(-8deg)}
+  /* 仿現場：整本書封完整放進方格（不裁切），白色保留、深色變洋紅 */
+  .mt .tint{position:absolute;inset:6%;display:grid;place-items:center}
+  .mt.big .tint{inset:5%}
+  .mt .tint img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:4px;filter:url(#duo);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .mt .tint .gcov{width:100%;height:100%}
+  .mt.swap{opacity:0}
+  .gcov{display:flex;flex-direction:column;justify-content:space-between;padding:10%;background:linear-gradient(160deg,hsl(var(--h),55%,62%),hsl(calc(var(--h) + 40),60%,38%));color:#fff;text-align:left;overflow:hidden}
+  .gcov b{font-size:var(--fs,15px);line-height:1.25;font-weight:900;word-break:break-all;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .gcov i{font-style:normal;font-size:calc(var(--fs,15px)*.62);opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tint .gcov{background:#fff;color:#1a1a1a}
+  .tint .gcov b{text-shadow:none}
+  .tint .gcov::before{background:#555}
+  .gcov::before{content:"";display:block;height:3px;width:30%;background:rgba(255,255,255,.7);border-radius:2px;margin-bottom:8%}
+
+  /* 下方操作列 */
+  .xb-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;height:clamp(110px,13vh,150px);display:flex;align-items:center;gap:18px;padding:0 clamp(18px,3cqw,40px) calc(env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,transparent,rgba(30,4,40,.75) 35%,rgba(20,2,30,.95))}
+  .xb-i{width:58px;height:58px;border-radius:50%;border:2.5px solid #8fe8ff;color:#bff3ff;font:italic 900 28px/1 Georgia,serif;box-shadow:0 0 16px rgba(80,200,255,.6),inset 0 0 12px rgba(80,200,255,.35);background:rgba(10,40,90,.5)}
+  .xb-line{flex:1;height:2px;background:linear-gradient(90deg,rgba(180,240,255,.9),rgba(180,240,255,.15));border-radius:1px;position:relative}
+  .xb-line::before{content:"✦";position:absolute;left:-6px;top:-14px;color:#dff8ff;font-size:22px;text-shadow:0 0 10px #8fe8ff}
+  .xb-orb{width:clamp(84px,19cqw,120px);height:clamp(84px,19cqw,120px);flex-shrink:0;border-radius:50%;color:#e8fbff;font-weight:900;font-size:clamp(17px,4cqw,23px);line-height:1.15;
+    background:radial-gradient(circle,rgba(30,110,200,.55),rgba(10,40,100,.85));border:3px solid #6fdcff;box-shadow:0 0 22px rgba(60,190,255,.8),inset 0 0 18px rgba(60,190,255,.5);text-shadow:0 0 8px #6fdcff;
+    background-image:repeating-linear-gradient(135deg,rgba(150,230,255,.18) 0 3px,transparent 3px 9px),radial-gradient(circle,rgba(30,110,200,.55),rgba(10,40,100,.85))}
+  .xb-orb.home{outline:2px solid rgba(160,235,255,.5);outline-offset:6px}
+  .xb-orb:active,.xb-i:active{transform:scale(.94)}
+
+  /* 彈出面板 */
+  .xb-layer{position:absolute;left:0;right:0;top:0;bottom:clamp(110px,13vh,150px);z-index:4;display:none;align-items:center;justify-content:center;padding:clamp(16px,3vh,40px) clamp(12px,3cqw,40px) clamp(30px,4vh,50px);background:rgba(20,0,20,.25)}
+  .xb-layer.open{display:flex;animation:fade .25s}
+  .xb-panel{position:relative;width:min(94%,900px);max-height:100%;overflow:auto;border-radius:28px;background:rgba(48,10,46,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 30px 80px rgba(0,0,0,.6);padding:clamp(20px,3cqw,40px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .xb-x{position:absolute;z-index:5;right:clamp(14px,3cqw,40px);bottom:0;width:60px;height:60px;border-radius:50%;border:3px solid #dff6ff;color:#fff;font-size:34px;line-height:1;
+    background:rgba(10,40,90,.7);box-shadow:0 0 16px rgba(120,220,255,.7)}
+  .xb-x:active{transform:scale(.92)}
+  .xb-h{font-size:clamp(26px,3cqw,38px);font-weight:900;text-align:center;letter-spacing:.08em;margin-bottom:22px}
+  .xb-grid{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(10px,1.6cqw,18px)}
+  .xb-grid button{border-radius:14px;overflow:hidden;background:rgba(255,255,255,.12);padding:8px;text-align:center}
+  .xb-grid .cv{aspect-ratio:3/4;border-radius:8px;overflow:hidden}
+  .xb-grid .cv img,.xb-grid .cv .gcov{width:100%;height:100%;object-fit:cover}
+  .xb-grid span{display:block;margin-top:8px;font-size:14px;line-height:1.35;height:2.7em;overflow:hidden;opacity:.9}
+  .xb-grid button:active{transform:scale(.97)}
+
+  /* 書籍介紹 */
+  .xb-detail{display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,22cqw,240px);gap:clamp(18px,3cqw,32px);align-items:start}
+  .xb-detail h3{font-size:clamp(22px,2.4cqw,30px);line-height:1.35;font-weight:900}
+  .xb-detail dl{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:17px}
+  .xb-detail dt{font-weight:800;opacity:.85;white-space:nowrap}
+  .xb-detail dd{line-height:1.5}
+  .xb-detail .bigcv{aspect-ratio:3/4;border-radius:6px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  .xb-detail .bigcv img,.xb-detail .bigcv .gcov{width:100%;height:100%;object-fit:cover}
+  .xb-detail .bigcv .gcov{--fs:26px}
+  .xb-intro-w{grid-column:1 / -1}
+  .xb-rec{display:block;margin-top:1em;padding-top:.8em;border-top:1px solid rgba(255,255,255,.18)}.xb-rec b{display:block;color:#ffc4ef;font-size:.92em;margin-bottom:.2em}
+  .xb-intro.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;overflow:hidden}
+  .xb-more{display:block;margin-top:6px;color:#8fe2ff;font-size:16px;font-weight:700;padding:4px 0}
+  .xb-detail .xb-note{grid-column:1 / -1;margin:0}
+  .xb-intro{font-size:17px;line-height:1.85;text-align:justify;opacity:.95}
+  .xb-foot{grid-column:1 / -1;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .xb-tts{white-space:nowrap;display:flex;align-items:center;gap:10px;color:#8fe2ff;font-size:18px;font-weight:700;padding:8px 4px}
+  .xb-tts svg{width:30px;height:30px}
+  .xb-tts.on{color:#fff}
+  .xb-tts .wave{width:clamp(40px,14cqw,200px);height:2px;background:linear-gradient(90deg,#8fe2ff,rgba(143,226,255,.2))}
+  .xb-qr{margin-left:auto;flex-shrink:0;text-align:center;font-size:14px;opacity:.9}
+  .xb-qr .qr{width:clamp(120px,13cqw,150px);background:#fff;padding:8px;border-radius:10px;margin-bottom:6px}
+
+  /* 試讀閱讀器 */
+  .xb-panel.reader{padding:0;background:#f4f4f2;color:#222;border-radius:6px;width:min(94%,760px);height:100%;display:flex;flex-direction:column;overflow:hidden}
+  .rd-top{display:flex;align-items:center;gap:16px;padding:10px 16px;background:#3a3a3e;color:#ff8a5c}
+  .rd-top svg{width:22px;height:22px}
+  .rd-top .sp{flex:1}
+  .rd-top b{color:#eee;font-size:14px;font-weight:600;max-width:50%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rd-page{flex:1;position:relative;display:grid;place-items:center;overflow:hidden;background:#fff;touch-action:pan-y}
+  .rd-page > *{max-width:100%;max-height:100%}
+  .rd-page img{width:100%;height:100%;object-fit:contain}
+  .rd-page .gcov{width:min(80%,420px);aspect-ratio:3/4;--fs:34px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .rd-text{width:100%;height:100%;padding:8% 10%;overflow:hidden;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:clamp(16px,2cqw,19px);line-height:2;color:#333}
+  .rd-text h4{font-size:1.6em;margin-bottom:1em;text-align:right;letter-spacing:.3em}
+  .rd-text ol{padding-left:0;list-style:none;border-top:1px solid #ccc}
+  .rd-text li{display:flex;justify-content:space-between;border-bottom:1px solid #e3e3e3;padding:.5em 0}
+  .rd-text .ph{margin-top:2em;font-size:.8em;color:#b05;text-align:center}
+  .rd-hint{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:80px;border-radius:10px;background:rgba(0,0,0,.06);color:#888;font-size:30px}
+  .rd-hint.l{left:8px} .rd-hint.r{right:8px}
+  .rd-bot{display:flex;align-items:center;gap:14px;padding:12px 18px;background:#3a3a3e;color:#ddd;font-size:14px}
+  .rd-bot input{flex:1;accent-color:#ff8a5c}
+
+  /* 行動閱讀LOGIN 說明 */
+  .xb-panel.info{background:#f6f1e8;color:#2b2b2b;border-radius:10px;width:min(94%,780px);background-image:radial-gradient(rgba(0,0,0,.025) 1px,transparent 1px);background-size:6px 6px}
+  .inf-h{text-align:center;font-family:"Noto Serif TC","Songti TC",serif}
+  .inf-h h3{white-space:nowrap;font-size:clamp(24px,7cqw,44px);font-weight:900}
+  .inf-h p{font-size:16px;margin-top:2px}
+  .inf-box{margin-top:20px;background:rgba(255,255,255,.65);border-radius:18px;padding:18px 22px;border:1px solid #e6ddcc}
+  .inf-box h4{text-align:center;font-size:21px;font-weight:900;color:#6b4a2a;font-family:"Noto Serif TC","Songti TC",serif}
+  .inf-box > p{margin-top:8px;font-size:16px;line-height:1.7;text-align:center}
+  .inf-dev{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 4px;color:#555}
+  .inf-dev svg{width:44px;height:44px}
+  .inf-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px;align-items:start}
+  .inf-steps div{font-size:15px;line-height:1.55;text-align:center}
+  .inf-steps .n{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 6px;border-radius:12px;background:#fff;border:1px solid #ddd;color:#a86a2f;font-size:22px;font-weight:900}
+  .inf-qr{grid-column:1 / -1;display:flex;gap:16px;justify-content:center}
+  .inf-qr figure{text-align:center;font-size:15px;color:#555}
+  .inf-qr .qr{width:clamp(130px,30cqw,170px);background:#fff;padding:6px;margin:0 auto 6px;border-radius:6px;border:1px solid #ddd}
+  .inf-pill{display:inline-flex;margin:12px auto 0;padding:10px 28px;border-radius:999px;background:#c99a58;color:#fff;font-weight:800;font-size:17px}
+  .inf-c{text-align:center}
+  .inf-foot{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px;font-size:14px;color:#555;flex-wrap:wrap}
+  .inf-foot img{height:26px}
+
+  .xb-grid{--n:3}
+  .xb-detail{grid-template-columns:minmax(0,1fr) clamp(120px,32%,220px)}
+  @container (max-width:420px){
+    .xb-detail{grid-template-columns:1fr}
+    .xb-detail .bigcv{width:56%;margin:0 auto;grid-row:1}
+    .inf-steps{grid-template-columns:1fr}
+    .inf-qr{justify-content:center}
+    .xb-bar{gap:10px}
+  }
 </style>
 </head>
 <body>
@@ -501,7 +600,7 @@
   <canvas id="hero-lines"></canvas>
   <video class="hero-video" id="hero-video" muted loop playsinline autoplay preload="auto" disablepictureinpicture></video>
   <div class="home-inner">
-    <div class="brand"><span class="dot" id="secret"></span><span id="h-sub"></span></div>
+    <div class="brand"><img id="secret" class="brand-logo" src="assets/nlpi-logo-white.png" alt="國立公共資訊圖書館"></div>
     <div class="tap-hint"><i></i>點一下泡泡，開始探索</div>
     <div class="hero-text"><h1 id="h-title"></h1><p id="h-tag"></p></div>
   </div>
@@ -513,25 +612,21 @@
 <section id="curator" class="view section"></section>
 <section id="extension" class="view section"></section>
 
-<!-- 體驗共創境：模擬電子書展件 -->
-<div id="exhibit">
-  <header class="ex-head"><h2 id="ex-name"></h2><span class="tag">模擬體驗</span>
-    <button class="ex-close" id="ex-close">× 離開體驗</button></header>
-  <div class="chips" id="ex-chips"></div>
-  <div class="shelf-wrap">
-    <div class="shelf" id="ex-shelf"></div>
-    <div class="shelf-base"></div>
-    <div class="swipe-hint">← 左右滑動書架，點選書封看介紹 →</div>
+<!-- 體驗共創境：模擬「數位共感閱讀」電子書展件 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.36 0.62 0.94 1 1"/><feFuncG type="table" tableValues="0.04 0.1 0.38 0.82 1"/><feFuncB type="table" tableValues="0.34 0.55 0.82 0.96 1"/></feComponentTransfer></filter></svg>
+<div id="exhibit"><div class="xb-stage" id="xb-stage">
+  <div class="mosaic" id="xb-mosaic"></div>
+  <div class="xb-bar">
+    <button class="xb-i" id="xb-info" aria-label="使用說明">i</button>
+    <span class="xb-line"></span>
+    <button class="xb-orb" id="xb-trial">試讀<br>電子書</button>
+    <button class="xb-orb home" id="xb-home">回首頁</button>
   </div>
-  <footer class="ex-foot">
-    <div class="txt"><b>用 iLib Reader 免費借電子書</b><span>手機掃描下載 App，用借閱證登入就能借閱</span></div>
-    <div class="qrs" id="ex-app"></div>
-  </footer>
-  <div class="detail" id="ex-detail">
-    <header class="ex-head"><button class="ex-close" style="margin-left:0" id="ex-back">‹ 回書架</button></header>
-    <div class="body"></div>
+  <div class="xb-layer" id="xb-layer">
+    <div class="xb-panel" id="xb-panel"></div>
+    <button class="xb-x" id="xb-x" aria-label="關閉">×</button>
   </div>
-</div>
+</div></div>
 
 <!-- 照片燈箱 -->
 <div id="lightbox" class="overlay">
@@ -607,7 +702,7 @@ if(S.heroVideo && $("#hero-video")){ HV.poster = S.heroImage; HV.src = S.heroVid
   const tryPlay=()=>{ const p=HV.play(); if(p) p.catch(()=>{}); }; tryPlay();
   document.addEventListener("pointerdown",tryPlay,{once:true});   // 少數瀏覽器需要先點一下才會自動播
 } else if(HV.isConnected) HV.remove();
-$("#h-title").innerHTML = (S.titleEn ? `<span class="en">${esc(S.titleEn)}</span>` : "") + esc(S.title); $("#h-sub").textContent = S.subtitle; $("#h-tag").innerHTML = String(S.tagline||"").split("\n").map(l=>`<span>${esc(l)}</span>`).join("");
+$("#h-title").innerHTML = (S.titleEn ? `<span class="en">${esc(S.titleEn)}</span>` : "") + esc(S.title); $("#h-tag").innerHTML = String(S.tagline||"").split("\n").map(l=>`<span>${esc(l)}</span>`).join("");
 const SECS = [["intro",D.intro],["curator",D.curator],["extension",D.extension]];
 /* ---------- 首頁漂浮泡泡 ---------- */
 const BOX = $("#bubbles");
@@ -726,11 +821,17 @@ function fitTagline(){
   let widest = 0; p.querySelectorAll("span").forEach(s=>widest = Math.max(widest, s.scrollWidth));
   if(widest > avail && widest > 0) p.style.fontSize = Math.max(12, Math.floor(base * avail / widest * 0.98)) + "px";
 }
+function safeTop(){   // 讀取瀏海／狀態列的高度
+  let p = document.getElementById("sat-probe");
+  if(!p){ p = document.createElement("div"); p.id = "sat-probe"; p.style.cssText = "position:fixed;top:0;left:0;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top)"; document.body.appendChild(p); }
+  return parseFloat(getComputedStyle(p).paddingTop) || 0;
+}
 function layout(){
   fitTagline();
   const W = innerWidth, H = innerHeight, portrait = H > W;
   const d = Math.round(Math.max(190, Math.min(Math.min(W,H) * (portrait ? .34 : .3), 340)));
-  const pad = 14, top = portrait ? 90 : 100;
+  const sat = safeTop();
+  const pad = 14, top = (portrait ? 90 : 100) + sat;
   const t = $(".hero-text").getBoundingClientRect();
   SC = W*H > 1600000 ? 4 : 3; CV.width = Math.ceil(W/SC); CV.height = Math.ceil(H/SC);
   arena = { l:pad, t:top, r:W-pad, b:H-pad, title:{l:t.left-16, t:t.top-16, r:t.right+16, b:t.bottom+16} };
@@ -805,7 +906,7 @@ function topbar(cur){
 function head(sec,color){ return `<div class="sec-head"><h1>${esc(sec.title)}</h1><span class="bar" style="background:${color}"></span></div>`; }
 function gallery(photos,group){
   return `<div class="gallery">${photos.map((p,i)=>`
-    <button data-photo="${group}" data-i="${i}"><img src="${esc(p.src)}" alt="" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></button>`).join("")}</div>`;
+    <button data-photo="${group}" data-i="${i}"><img src="${esc(p.src)}" alt="" loading="lazy"><figcaption>${esc(p.caption)}${p.credit?`<small class="credit">${esc(p.credit)}</small>`:""}</figcaption></button>`).join("")}</div>`;
 }
 const GROUPS = {};
 
@@ -815,7 +916,7 @@ const GROUPS = {};
   $("#intro").innerHTML = topbar("intro") + `<div class="scroller">
     ${head(s,"var(--teal)")}
     <div class="intro-top">
-      <div><div class="video-box" id="vbox"></div>${s.video.youtube?`<button class="yt-link on-only" data-web="https://www.youtube.com/watch?v=${esc(s.video.youtube)}" data-title="${esc(s.video.title)}">影片播不出來？到 YouTube 觀看 ↗</button>`:""}</div>
+      <div><div class="video-box" id="vbox"></div>${(s.video.youtube && !s.video.file)?`<button class="yt-link on-only" data-web="https://www.youtube.com/watch?v=${esc(s.video.youtube)}" data-title="${esc(s.video.title)}">影片播不出來？到 YouTube 觀看 ↗</button>`:""}</div>
       <div><p class="lead">${esc(s.description)}</p></div>
     </div>
     ${s.award ? `<div class="award">
@@ -827,10 +928,9 @@ const GROUPS = {};
       <div class="aw-qr"><div class="qr">${qrSvg(s.award.url)}</div><span>掃描看得獎介紹</span></div>
     </div>` : ""}
     ${s.experience ? `<div class="exp-card">
-      <div><h3>${esc(s.experience.title)}</h3><p>${esc(s.experience.description)}</p>
+      <div class="exp-txt"><h3>${esc(s.experience.title)}</h3><p>${esc(s.experience.description)}</p>
         <button class="exp-go" id="exp-open">開始體驗 →</button></div>
-      <div class="fan">${s.experience.books.slice(0,5).map((b,i,a)=>{const m=(a.length-1)/2,o=i-m;
-        return `<img src="${esc(b.cover)}" alt="" style="left:calc(50% - 70px + ${o*18}%);transform:rotate(${o*7}deg) translateY(${Math.abs(o)*8}px);z-index:${10-Math.abs(o)|0}">`;}).join("")}</div>
+      <div class="exp-bg" aria-hidden="true">${[0,1,2,3,4,5].map(c=>{const bs=s.experience.books.filter((x,i)=>x.cover&&i%6===c);const one=bs.map(x=>`<img src="${esc(x.cover)}" alt="">`).join("");return `<div class="exp-col ${c%2?"dn":"up"}" style="--d:${46+c*5}s"><div>${one}${one}</div></div>`;}).join("")}</div>
     </div>` : ""}
     ${s.exhibits && s.exhibits.length ? `<h3 class="blk" style="color:var(--teal)">展件介紹</h3>
     <div class="exhibits">${s.exhibits.map((x,i)=>`
@@ -862,44 +962,226 @@ function renderVideo(){
 window.addEventListener("online",renderVideo); window.addEventListener("offline",renderVideo);
 function stopVideo(){ const vid=$("#vbox video"); if(vid){vid.pause();vid.currentTime=0;} if($("#vbox iframe")) renderVideo(); }
 
-/* ---------- 體驗共創境 ---------- */
-const EX = $("#exhibit"), EXD = $("#ex-detail");
+/* ---------- 體驗共創境：模擬「數位共感閱讀」電子書展件 ---------- */
+const EX = $("#exhibit");
+let closeExhibit = ()=>{};
 (function(){
   const e = D.intro.experience; if(!e) return;
-  $("#ex-name").textContent = e.exhibitName || e.title;
-  const cats = ["全部", ...new Set(e.books.map(b=>b.category).filter(Boolean))];
-  let cur = "全部";
-  const drawChips = ()=>{ $("#ex-chips").innerHTML = cats.map(c=>`<button class="chip ${c===cur?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join(""); };
-  const drawShelf = ()=>{
-    $("#ex-shelf").innerHTML = e.books.map((b,i)=>({b,i})).filter(x=>cur==="全部"||x.b.category===cur).map(({b,i})=>`
-      <button class="book" data-book="${i}"><div class="cv"><img src="${esc(b.cover)}" alt=""></div><b>${esc(b.title)}</b><small>${esc(b.author)}</small></button>`).join("");
-    $("#ex-shelf").scrollLeft = 0;
-  };
-  drawChips(); drawShelf();
-  $("#ex-chips").addEventListener("click",ev=>{ const c=ev.target.closest("[data-cat]"); if(!c) return; cur=c.dataset.cat; drawChips(); drawShelf(); });
-  const appQr = (cls)=>`
-    <div class="mini-qr"><div class="qr">${qrSvg(e.ilib.ios)}</div>iPhone / iPad</div>
-    <div class="mini-qr"><div class="qr">${qrSvg(e.ilib.android)}</div>Android</div>`;
-  $("#ex-app").innerHTML = appQr();
-  $("#ex-shelf").addEventListener("click",ev=>{
-    const k=ev.target.closest("[data-book]"); if(!k) return; const b=e.books[+k.dataset.book];
-    $(".body",EXD).innerHTML = `
-      <div class="big"><img src="${esc(b.cover)}" alt=""></div>
-      <div>
-        ${b.category?`<span class="cat">${esc(b.category)}</span>`:""}
-        <h3 class="web-title" data-web="${esc(b.url)}" data-title="${esc(b.title)}">${esc(b.title)}</h3>
-        <div class="by">${esc(b.author)}${b.publisher?"　｜　"+esc(b.publisher):""}</div>
-        <p class="intro">${esc(b.intro)}</p>
-        <div class="borrow"><div class="qr">${qrSvg(b.url)}</div>
-          <div><b>掃描借閱這本電子書</b><span>手機掃描後，用 ${esc(e.ilib.name)} 開啟並登入借閱證，就能借回家讀。</span></div></div>
-      </div>`;
-    EXD.classList.add("open"); $(".body",EXD).scrollTop=0;
+  const B = e.books, MO = $("#xb-mosaic"), LY = $("#xb-layer"), PN = $("#xb-panel");
+  const hue = s => { let h=0; for(const c of String(s)) h=(h*31+c.charCodeAt(0))%360; return h; };
+  /* 書封：有圖用圖，沒有就自動產生文字書封 */
+  const cover = (b, fs) => b.cover ? `<img src="${esc(b.cover)}" alt="" loading="lazy">`
+    : `<div class="gcov" style="--h:${hue(b.title)};${fs?`--fs:${fs}px`:""}"><b>${esc(b.title)}</b><i>${esc(b.author||"")}</i></div>`;
+  e._cover = cover;
+
+  /* 背景書封方塊牆 */
+  const PINK = ["#3a0d3a","#f05ccf","#4b1249","#ff8fdf","#2c0a2c","#e85cc4","#5a1652"];
+  const PINK_R = ["#e04fbf","#ffb3ea","#ffe4f6","#f472d6","#ffd0f0","#ff8fdf","#fff0fa"];   // 右側環：粉紅更多
+  function buildMosaic(){
+    const ST = $("#xb-stage"), W = ST.clientWidth, H = ST.clientHeight, cols = 3, gap = Math.max(6, Math.round(W/110));
+    const laneW = (W - gap) / 2, cell = (laneW - gap*(cols+1)) / cols;
+    MO.style.setProperty("--cols", cols); MO.style.setProperty("--cell", cell+"px"); MO.style.setProperty("--gap", gap+"px");
+    const themes = e.themes || [], rowsNeed = Math.ceil(H / (cell + gap)) + 3;
+    const lane = side => {
+      /* 每條約一個半畫面高，主題方塊放在其中 */
+      let area = 0, html = "", n = 0, placed = false;
+      const myThemes = themes.map((t,i)=>[t,i]).filter((_,i)=>i % 2 === side);
+      const total = cols * rowsNeed * 1.4, at = myThemes.map((_,k)=>Math.round((k + .3) * total / (myThemes.length + .3)));
+      let ti = 0, bi = side;
+      while(area < total){
+        if(ti < myThemes.length && area >= at[ti]){
+          const [t,i] = myThemes[ti++]; area += 9;
+          html += `<button class="mt theme" data-theme="${i}" style="--bg:${esc(t.color||"#ff7ad9")}">${esc(t.name)}<small>THEME</small></button>`;
+        } else {
+          const big = n % 7 === 3, b = B[bi % B.length]; bi += 2; area += big ? 4 : 1;
+          html += `<button class="mt${big?" big":""}" data-book="${B.indexOf(b)}" style="--bg:${(side?PINK_R:PINK)[(n*3+side*2+(n>>2))%PINK.length]}"><div class="tint">${cover(b, big?16:11)}</div></button>`;
+        }
+        n++;
+      }
+      while(area % cols){ const b = B[bi % B.length]; bi += 2; area++; html += `<button class="mt" data-book="${B.indexOf(b)}" style="--bg:${(side?PINK_R:PINK)[n++%PINK.length]}"><div class="tint">${cover(b,11)}</div></button>`; }
+      return `<div class="lane" data-dir="${side ? 1 : -1}"><div class="track"><div class="mgrid">${html}</div><div class="mgrid" aria-hidden="true">${html}</div></div></div>`;
+    };
+    MO.innerHTML = lane(0) + lane(1);
+    lanes = [...MO.querySelectorAll(".lane")].map(l=>({ el:l.querySelector(".track"), dir:+l.dataset.dir, h:l.querySelector(".mgrid").offsetHeight, y:0 }));
+    lanes.forEach(L=>{ if(L.dir > 0) L.y = -L.h; });
+  }
+  /* 左邊緩步往上、右邊緩步往下，像環一樣循環 */
+  let lanes = [], lastT = 0, drag = null, noClick = false;
+  const wrap = L=>{ while(L.y <= -L.h) L.y += L.h; while(L.y > 0) L.y -= L.h; };
+  const laneOf = el=>{ const ln = el && el.closest(".lane"); return ln ? lanes.find(L=>L.el.parentNode===ln) : null; };
+  /* 拖曳：手指／滑鼠按住不動＝暫停；上下拖＝手動捲動；放開後依速度滑行再慢慢回到自動 */
+  MO.addEventListener("pointerdown", ev=>{
+    const L = laneOf(ev.target); if(!L) return;
+    drag = { L, id:ev.pointerId, y0:ev.clientY, ly:L.y, moved:false, py:ev.clientY, pt:performance.now(), v:0 };
+    L.v = 0;
   });
-  $("#ex-back").onclick = ()=>EXD.classList.remove("open");
-  $("#ex-close").onclick = ()=>closeExhibit();
-  const op = $("#exp-open"); if(op) op.onclick = ()=>{ stopVideo(); cur="全部"; drawChips(); drawShelf(); EX.classList.add("open"); };
+  addEventListener("pointermove", ev=>{
+    if(drag && ev.pointerId===drag.id){
+      const dy = ev.clientY - drag.y0;
+      if(!drag.moved && Math.abs(dy) > 8) drag.moved = true;
+      if(drag.moved){
+        const L = drag.L; L.y = drag.ly + dy; wrap(L); L.el.style.transform = `translate3d(0,${L.y}px,0)`;
+        const now = performance.now(), dtm = Math.max(1, now - drag.pt);
+        drag.v = drag.v*.6 + ((ev.clientY - drag.py) / dtm * 1000)*.4; drag.py = ev.clientY; drag.pt = now;
+      }
+    }
+    if(ev.pointerType === "mouse"){ const L = laneOf(ev.target); lanes.forEach(x=>x.hover = (x===L)); }
+  });
+  const endDrag = ev=>{
+    if(!drag || ev.pointerId!==drag.id) return;
+    if(drag.moved){ drag.L.v = Math.max(-1600, Math.min(1600, performance.now()-drag.pt < 120 ? drag.v : 0)); noClick = true; setTimeout(()=>noClick=false, 60); }
+    drag = null;
+  };
+  addEventListener("pointerup", endDrag); addEventListener("pointercancel", endDrag);
+  MO.addEventListener("pointerleave", ()=>lanes.forEach(x=>x.hover=false));
+  const SPEED = 18;   // 每秒移動像素，數字越小越慢
+  (function tick(t){
+    requestAnimationFrame(tick);
+    const dt = Math.min(.05, (t - lastT) / 1000 || 0); lastT = t;
+    if(!EX.classList.contains("open") || LY.classList.contains("open")) return;   // 打開面板時暫停
+    for(const L of lanes){
+      if(!L.h || (drag && drag.L===L)) continue;          // 正在拖（或按住）的那一條由手指控制
+      L.k = (L.k ?? 1) + ((L.hover ? .25 : 1) - (L.k ?? 1)) * Math.min(1, dt*4);   // 滑鼠停在上面時放慢
+      L.v = (L.v || 0) * Math.exp(-dt*2.2);             // 甩動的速度慢慢衰減
+      L.y += (L.dir * SPEED * L.k + L.v) * dt; wrap(L);
+      L.el.style.transform = `translate3d(0,${L.y}px,0)`;
+    }
+  })(0);
+
+  /* 面板（可疊加：主題 → 書籍介紹，按 × 回上一層） */
+  const stack = [];
+  function show(html, cls){ stack.push({html, cls}); render(); }
+  function render(){
+    stopTTS();
+    const top = stack[stack.length-1];
+    if(!top){ LY.classList.remove("open"); PN.innerHTML = ""; return; }
+    PN.className = "xb-panel " + (top.cls||""); PN.innerHTML = top.html; PN.scrollTop = 0; LY.classList.add("open");
+    if(top.after) top.after();
+  }
+  function back(){ stack.pop(); render(); }
+  $("#xb-x").onclick = back;
+  LY.addEventListener("click", ev=>{ if(ev.target === LY) back(); });
+
+  const grid = (list, attr) => `<div class="xb-grid">${list.map(([b,i])=>`<button ${attr}="${i}"><div class="cv">${cover(b,14)}</div><span>${esc(b.title)}</span></button>`).join("")}</div>`;
+
+  /* 試讀書單：從書目帶入書封與介紹 */
+  (e.trial||[]).forEach(t=>{ const m = B.find(b=>b.title.replace(/\s/g,"").startsWith(t.title.replace(/\s/g,"").slice(0,4)));
+    if(m){ if(!t.url) t.url = m.url; if(!t.cover) t.cover = m.cover; if(!t.intro) t.intro = m.intro; if(!t.author) t.author = m.author; } });
+  const TRIAL_NOTE = `<p class="xb-note">此為模擬畫面，僅可瀏覽書籍封面及書籍介紹文字。</p>`;
+  function openTheme(t){
+    if(t.trial){ openTrialList(); return; }
+    const list = B.map((b,i)=>[b,i]).filter(([b])=>t.all || b.theme===t.name);
+    show(`<div class="xb-h">${esc(t.name)}</div>${grid(list,"data-book")}`);
+  }
+  /* 書籍介紹面板（仿現場展件）：書名、欄位、書封、簡介（Read more）、朗讀、借閱 QR */
+  function detailHTML(b, rows, text, label, note, extra){
+    const say = (b.title + "。" + text);
+    return `<div class="xb-detail">
+      <div><h3 class="web-title" ${b.url?`data-web="${esc(b.url)}" data-title="${esc(b.title)}"`:""}>${esc(b.title)}</h3>
+        <dl>${rows.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl></div>
+      <div class="bigcv">${cover(b)}</div>
+      <div class="xb-intro-w"><p class="xb-intro clamp">${esc(text)}${extra?`<span class="xb-rec"><b>${esc(extra[0])}</b>${esc(extra[1])}</span>`:""}</p><button class="xb-more">Read more</button></div>
+      ${note||""}
+      <div class="xb-foot">
+        ${"speechSynthesis" in window ? `<button class="xb-tts" data-say="${esc(say)}" data-label="${label}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8a5 5 0 0 1 0 8" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>${label}</span><i class="wave"></i></button>` : ""}
+        ${b.url?`<div class="xb-qr"><div class="qr">${qrSvg(b.url)}</div>掃描用 iLib Reader 借閱</div>`:""}
+      </div></div>`;
+  }
+  function moreSetup(){
+    const p = PN.querySelector(".xb-intro.clamp"), m = PN.querySelector(".xb-more"); if(!p||!m) return;
+    if(p.scrollHeight <= p.clientHeight + 2) m.style.display = "none";
+  }
+  function openBook(i){
+    const b = B[i];
+    show(detailHTML(b, [["作者",b.author],["出版社",b.publisher],["出版年",b.year]], b.summary||"", "播放摘要"));
+    stack[stack.length-1].after = moreSetup; moreSetup();
+  }
+  function openTrialBook(i){
+    const b = e.trial[i];
+    show(detailHTML(b, [["作者",b.author],["出版社",b.publisher],["出版年",b.year]], b.summary||b.intro||"", "播放摘要", TRIAL_NOTE));
+    stack[stack.length-1].after = moreSetup; moreSetup();
+  }
+  /* 朗讀推薦介紹（使用裝置內建語音，離線也可） */
+  let speaking = false;
+  function stopTTS(){ try{ if(speaking) speechSynthesis.cancel(); }catch(_){} speaking = false; }
+  function toggleTTS(btn){
+    const lab = btn.dataset.label || "播放推薦介紹";
+    if(speaking){ stopTTS(); btn.classList.remove("on"); btn.querySelector("span").textContent = lab; return; }
+    try{
+      const u = new SpeechSynthesisUtterance(btn.dataset.say); u.lang = "zh-TW"; u.rate = 1;
+      const v = speechSynthesis.getVoices().find(v=>/zh[-_]TW/i.test(v.lang)); if(v) u.voice = v;
+      u.onend = ()=>{ speaking = false; btn.classList.remove("on"); btn.querySelector("span").textContent = lab; };
+      speechSynthesis.cancel(); speechSynthesis.speak(u); speaking = true;
+      btn.classList.add("on"); btn.querySelector("span").textContent = "停止播放";
+    }catch(_){}
+  }
+
+  /* 試讀電子書 */
+  function openTrialList(){ show(`<div class="xb-h">試讀電子書</div>${TRIAL_NOTE}${grid((e.trial||[]).map((b,i)=>[b,i]),"data-trial")}`); }
+  function samplePages(b){
+    return [
+      `<div class="rd-text"><h4>目次</h4><ol>${["序","第一章","第二章","第三章","後記"].map((c,k)=>`<li><span>${c}</span><span>P.${6+k*24}</span></li>`).join("")}</ol><p class="ph">試讀內頁範例：請在 data.js 的 trial.pages 放入《${esc(b.title)}》的內頁圖檔</p></div>`,
+      `<div class="rd-text"><h4>第一章</h4><p>　　這裡會顯示《${esc(b.title)}》的試讀內容。民眾可以點畫面右側翻到下一頁、點左側回上一頁，也可以拖拉下方的進度條快速跳頁。</p><p class="ph">（範例內頁）</p></div>`,
+      `<div class="rd-text"><h4>第二章</h4><p>　　試讀到喜歡的段落，就用手機掃描書籍介紹頁的 QR Code，開啟 iLib Reader 把整本書借回家讀。</p><p class="ph">（範例內頁）</p></div>`
+    ];
+  }
+  function openReader(i){
+    const b = e.trial[i], pages = [ `<div class="rd-cov">${cover(b)}</div>` ].concat(
+      (b.pages && b.pages.length) ? b.pages.map(p=>`<img src="${esc(p)}" alt="">`) : [`<div class="rd-text"><h4>書籍資料</h4><dl class="rd-meta">${[["書名",b.title],["作者",b.author],["出版社",b.publisher],["出版年",b.year]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl><h5>書籍簡介</h5><p>${esc(b.summary||b.intro||"")}</p></div>`]);
+    let k = 0;
+    const ico = d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${d}</svg>`;
+    show(`<div class="rd-top">${ico('<path d="M4 6h16M4 12h16M4 18h10"/>')}${ico('<circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/>')}<b>${esc(b.title)}</b><span class="sp"></span>${ico('<path d="M4 18l5-12 5 12M6 14h6M15 18l3-7 3 7"/>')}${ico('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>')}${ico('<path d="M6 3h12v18l-6-4-6 4z"/>')}</div>
+      <div class="rd-page" id="rd-page"></div><div class="rd-note">此為模擬畫面，僅可瀏覽書籍封面及書籍介紹文字。</div>
+      <div class="rd-bot"><span id="rd-n"></span><input type="range" id="rd-r" min="0" max="${pages.length-1}" value="0"></div>`, "reader");
+    const top = stack[stack.length-1];
+    top.after = ()=>{
+      const pg = $("#rd-page"), r = $("#rd-r"), nn = $("#rd-n");
+      const go = j=>{ k = Math.max(0, Math.min(pages.length-1, j)); pg.innerHTML = pages[k].replace('class="rd-cov"','class="rd-cov" style="display:contents"') + (k>0?`<button class="rd-hint l">‹</button>`:"") + (k<pages.length-1?`<button class="rd-hint r">›</button>`:""); r.value = k; nn.textContent = `${k+1} / ${pages.length}`; };
+      let sx = null;
+      pg.addEventListener("pointerdown", ev=>sx = ev.clientX);
+      pg.addEventListener("pointerup", ev=>{ if(sx===null) return; const dx = ev.clientX - sx, rc = pg.getBoundingClientRect();
+        if(Math.abs(dx) > 50) go(k + (dx<0?1:-1)); else go(k + (ev.clientX > rc.left + rc.width/2 ? 1 : -1)); sx = null; });
+      r.oninput = ()=>go(+r.value);
+      go(0);
+    };
+    top.after();
+  }
+
+  /* i：行動閱讀LOGIN 說明 */
+  function openInfo(){
+    const f = e.info || {}, sv = d=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">${d}</svg>`;
+    show(`<div class="inf-h"><h3>${esc(f.title)}</h3><p>${esc(f.subtitle)}</p></div>
+      <div class="inf-box"><h4>${esc(f.s1title)}</h4><p>${esc(f.s1text)}</p>
+        <div class="inf-dev">${sv('<rect x="6" y="9" width="36" height="24" rx="2"/><path d="M18 40h12M24 33v7"/>')}→${sv('<rect x="12" y="6" width="24" height="36" rx="3"/>')}→${sv('<rect x="13" y="5" width="22" height="38" rx="2"/><path d="M17 12h14M17 18h14M17 24h14M17 30h10"/>')}→${sv('<rect x="16" y="6" width="16" height="36" rx="3"/><path d="M22 37h4"/>')}</div>
+        <p style="font-size:14px">${esc(f.s1foot)}</p></div>
+      <div class="inf-box"><h4>${esc(f.s2title)}</h4>
+        <div class="inf-steps">${(f.steps||[]).map((s,k)=>`<div><span class="n">${k+1}</span>${esc(s)}</div>`).join("")}
+          <div class="inf-qr"><figure><div class="qr">${e.ilib.qrImage?`<img src="${esc(e.ilib.qrImage)}" alt="iLib Reader APP 下載 QR Code" style="width:100%;display:block">`:qrSvg(e.ilib.app||e.ilib.ios)}</div>iLib Reader APP 下載<br><small>iPhone／Android 通用</small></figure></div></div></div>
+      <div class="inf-box inf-c"><h4>${esc(f.s3title)}</h4><p>${esc(f.s3text)}</p><button class="inf-pill" id="inf-trial"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg>&nbsp;試讀電子書</button></div>
+      <div class="inf-foot"><img src="assets/nlpi-logo.png" alt="國立公共資訊圖書館"><span>｜　數位資源入口網 ${esc(f.portal)}</span></div>`, "info");
+  }
+
+  /* 事件 */
+  MO.addEventListener("click", ev=>{
+    if(noClick) return;
+    const t = ev.target.closest("[data-theme]"); if(t){ openTheme(e.themes[+t.dataset.theme]); return; }
+    const k = ev.target.closest("[data-book]"); if(k) openBook(+k.dataset.book);
+  });
+  PN.addEventListener("click", ev=>{
+    const k = ev.target.closest("[data-book]"); if(k){ openBook(+k.dataset.book); return; }
+    const tr = ev.target.closest("[data-trial]"); if(tr){ openTrialBook(+tr.dataset.trial); return; }
+    const ts = ev.target.closest(".xb-tts"); if(ts){ toggleTTS(ts); return; }
+    const mo = ev.target.closest(".xb-more"); if(mo){ const p = mo.previousElementSibling; const open = p.classList.toggle("clamp"); mo.textContent = open ? "Read more" : "Show less"; return; }
+    if(ev.target.closest("#inf-trial")){ stack.length = 0; openTrialList(); }
+  });
+  $("#xb-trial").onclick = ()=>{ stack.length = 0; openTrialList(); };
+  $("#xb-info").onclick = ()=>{ stack.length = 0; openInfo(); };
+  $("#xb-home").onclick = ()=>closeExhibit();
+  closeExhibit = ()=>{ stack.length = 0; render(); EX.classList.remove("open"); };
+  addEventListener("resize", ()=>{ if(EX.classList.contains("open")) buildMosaic(); });
+  const op = $("#exp-open");
+  if(op) op.onclick = ()=>{ stopVideo(); stack.length = 0; render(); EX.classList.add("open"); buildMosaic(); };
 })();
-function closeExhibit(){ EX.classList.remove("open"); EXD.classList.remove("open"); }
 
 /* ---------- 2. 閱境策展人 ---------- */
 (function(){
@@ -911,8 +1193,9 @@ function closeExhibit(){ EX.classList.remove("open"); EXD.classList.remove("open
     ${head(s,"var(--coral)")}
     <p class="lead">${esc(s.description)}</p>
     <h3 class="blk" style="color:var(--coral)">合作單位</h3>
-    <div class="partners">${s.partners.map(p=>`<div>${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:`<b>${esc(p.name)}</b>`}</div>`).join("")}</div>
-    <h3 class="blk" style="color:var(--coral)">策展人書展</h3>
+    <div class="plist">${s.partners.map(p=>`
+      <div class="pt"><span class="mo">${esc(p.month)}</span><div class="pt-tx"><b>${esc(p.org)}</b><span>${esc(p.person)}</span></div></div>`).join("")}</div>
+    <h3 class="blk" style="color:var(--coral)">當期策展人書展</h3>
     <div class="fairs">${s.bookFairs.map((b,i)=>`
       <div class="fair">
         ${b.poster?`<button class="poster" data-photo="fairs" data-i="${i}"><img src="${esc(b.poster)}" alt="" loading="lazy"><span class="zoom">⤢ 看海報</span></button>`:""}
@@ -923,7 +1206,7 @@ function closeExhibit(){ EX.classList.remove("open"); EXD.classList.remove("open
           <button class="qr-tag off-only" data-web="${esc(b.url)}" data-title="${esc(b.title)}">▦ 掃描逛書展</button>
         </div>
       </div>`).join("")}</div>
-    ${s.photos && s.photos.length ? `<h3 class="blk" style="color:var(--coral)">活動花絮</h3>${gallery(s.photos,"curator")}` : ""}
+    ${s.photos && s.photos.length ? `<h3 class="blk" style="color:var(--coral)">現場照片</h3>${gallery(s.photos,"curator")}` : ""}
     <h3 class="blk" style="color:var(--coral)">新聞報導</h3>
     <div class="news">${s.news.map(n=>`
       <button data-link="${link(n.title,n.media+"　"+n.date,n.url)}"><div class="meta">${esc(n.media)}<br>${esc(n.date)}</div><div class="t"><span class="web-title">${esc(n.title)}</span></div><span class="qr-tag off-only">▦ 掃描閱讀</span></button>`).join("")}</div>
@@ -941,7 +1224,7 @@ function closeExhibit(){ EX.classList.remove("open"); EXD.classList.remove("open
     <div class="activity">
       <div class="act-main" data-main="${k}"></div>
       <div class="act-info">
-        <h2 class="web-title" data-web="${esc(a.url)}" data-title="${esc(a.name)}">${esc(a.name)}</h2><p>${esc(a.description)}</p>
+        <h2 class="web-title" data-web="${esc(a.url)}" data-title="${esc(a.name)}">${esc(a.name)}</h2>${a.intro?`<p class="act-intro">${esc(a.intro)}</p>`:""}<p>${esc(a.description)}</p>
         <div class="act-qr"><div class="qr">${qrSvg(a.url)}</div><div><b>${esc(a.qrLabel)}</b><span>${esc(a.url)}</span></div></div>
       </div>
       ${a.photos && a.photos.length ? `<div class="scroll-hint">往下滑，看現場照片 ↓</div>` : ""}
@@ -1051,7 +1334,7 @@ function show(id){
 const LB = $("#lightbox"); let lbList=[], lbI=0;
 function lbShow(k){
   lbI=(k+lbList.length)%lbList.length; const p=lbList[lbI];
-  $("img",LB).src=p.src; $(".cap",LB).innerHTML=`${esc(p.caption)}<small>${lbI+1} / ${lbList.length}</small>`;
+  $("img",LB).src=p.src; $(".cap",LB).innerHTML=`${esc(p.caption)}${p.credit?`　<span style="opacity:.7;font-size:15px">${esc(p.credit)}</span>`:""}<small>${lbI+1} / ${lbList.length}</small>`;
 }
 $(".prev",LB).onclick=e=>{e.stopPropagation();lbShow(lbI-1);};
 $(".next",LB).onclick=e=>{e.stopPropagation();lbShow(lbI+1);};
