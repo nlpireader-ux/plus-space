@@ -1,6 +1,6 @@
 /* 離線快取：第一次連網開啟時，把整個導覽（含照片、影片）存到平板裡，之後沒網路也能使用。
    更新內容後，請把下面的 VERSION 改成新的值（例如日期），平板下次連網開啟時就會自動更新。 */
-const VERSION = "plus-space-20261207-1342";
+const VERSION = "plus-space-20261207-1357";
 const FILES = [
   "./",
   "index.html",
@@ -81,7 +81,8 @@ const FILES = [
 ];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => encodeURI(f)))).then(() => self.skipWaiting()));
+  /* 一個一個存：就算某個檔案沒上傳成功，其他檔案仍會存好，不會整批失敗 */
+  e.waitUntil(caches.open(VERSION).then(c => Promise.allSettled(FILES.map(f => c.add(encodeURI(f))))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
