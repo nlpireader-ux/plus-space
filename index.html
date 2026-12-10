@@ -438,6 +438,42 @@
   .act-info .act-intro{font-weight:700;opacity:1}
 
   /* 合作單位列表 */
+  /* 空間改造前後：拖曳比較 */
+  .reno{margin:6px auto 0;max-width:min(100%,calc(62vh * 16 / 9))}
+  .ba{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;box-shadow:0 18px 50px rgba(30,20,80,.25);border:1px solid rgba(255,255,255,.4)}
+  .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+  .ba-after{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+  .ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.35);pointer-events:none}
+  .ba-knob{position:absolute;top:50%;left:clamp(34px,var(--p),calc(100% - 34px));transform:translate(-50%,-50%);width:clamp(56px,6.4vw,70px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.94);color:#5a48c8;display:flex;align-items:center;justify-content:center;font-size:16px;letter-spacing:-3px;box-shadow:0 4px 18px rgba(0,0,0,.3);pointer-events:none}
+  .ba.hint .ba-knob{animation:baPulse 1.2s ease-in-out infinite}
+  .ba.hint .ba-knob i{animation:baBlink 1.2s ease-in-out infinite}
+  .ba.hint .ba-knob i+i{animation-delay:.2s}
+  .ba-knob i{font-style:normal}
+  @keyframes baBlink{0%,100%{opacity:.25}50%{opacity:1}}
+  @keyframes baPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.75),0 4px 18px rgba(0,0,0,.3)}60%{box-shadow:0 0 0 16px rgba(255,255,255,0),0 4px 18px rgba(0,0,0,.3)}}
+  .ba-cue{position:absolute;left:clamp(80px,10vw,100px);top:50%;transform:translateY(-50%);padding:8px 16px;border-radius:99px;background:rgba(20,20,40,.6);color:#fff;font-weight:700;font-size:clamp(14px,1.7vw,18px);pointer-events:none;opacity:0;transition:opacity .3s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .ba.hint .ba-cue{opacity:1;animation:baBlink 1.6s ease-in-out infinite}
+  .ba-tag{position:absolute;top:14px;padding:6px 14px;border-radius:99px;font-size:clamp(14px,1.6vw,17px);font-weight:700;color:#fff;background:rgba(20,20,40,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none;transition:opacity .25s}
+  .ba-tag.l{left:14px;background:rgba(110,80,230,.8)} .ba-tag.r{right:14px}
+  .ba.hint .ba-tag.l{opacity:0}
+  .ba:not(.hint) .ba-tag.r{opacity:0}
+  .ba-before{filter:grayscale(.65) brightness(.72) contrast(.95)}
+  .ba-hint{text-align:center;margin:10px 0 4px;font-size:15px;opacity:.8}
+  .ba-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+  .ba-tab{display:flex;align-items:center;gap:10px;padding:8px;border-radius:16px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);color:#fff;font-weight:700;font-size:clamp(14px,1.6vw,17px);text-align:left;min-width:0}
+  .ba-tab img{width:clamp(54px,7vw,84px);aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}
+  .ba-tab span{min-width:0}
+  .ba-tab.on{background:rgba(255,255,255,.92);color:#3b2f8f;border-color:#fff}
+  @media (max-width:560px){ .ba-tab{flex-direction:column;align-items:stretch;text-align:center} .ba-tab img{width:100%} }
+  /* 閱境策展人：兩個圈 */
+  .duo{display:flex;justify-content:center;align-items:center;gap:clamp(14px,3vw,32px);margin:6px auto 26px;max-width:640px}
+  .duo-c{width:min(34vw,210px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;color:#fff;border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 30px rgba(255,255,255,.18) inset,0 14px 40px rgba(40,20,90,.25);cursor:pointer;flex:none}
+  .duo-c.a{background:radial-gradient(circle at 35% 30%,rgba(255,160,140,.95),rgba(255,95,120,.78) 60%,rgba(220,70,140,.7))}
+  .duo-c.b{background:radial-gradient(circle at 65% 30%,rgba(140,200,255,.95),rgba(110,120,255,.8) 60%,rgba(140,80,230,.72))}
+  .duo-c b{font-size:clamp(20px,3.6vw,32px);font-weight:900;letter-spacing:.04em;line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,.18)}
+  .duo-c span{font-size:clamp(14px,2.2vw,19px);font-weight:700;letter-spacing:.1em}
+  .duo-c:active{transform:scale(.97)}
+  .duo-x{color:#fff;font-size:clamp(30px,5vw,44px);font-weight:300;line-height:1;text-shadow:0 0 14px rgba(255,255,255,.6);flex:none}
   .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .pt{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:20px;background:var(--g-bg,#fff);border:1px solid var(--g-line,var(--line));
     backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 8px 28px rgba(25,35,100,.14),inset 0 1px 0 rgba(255,255,255,.4)}
@@ -927,6 +963,19 @@ const GROUPS = {};
         <p class="aw-note">${esc(s.award.note)}</p></div>
       <div class="aw-qr"><div class="qr">${qrSvg(s.award.url)}</div><span>掃描看得獎介紹</span></div>
     </div>` : ""}
+    ${s.renovation ? `<h3 class="blk" style="color:var(--coral)">${esc(s.renovation.title)}</h3>
+    <div class="reno">
+      <div class="ba hint" id="ba" style="--p:0%">
+        <img class="ba-before" src="${esc(s.renovation.pairs[0].before)}" alt="改造前">
+        <img class="ba-after" src="${esc(s.renovation.pairs[0].after)}" alt="改造後">
+        <span class="ba-tag l">改造後</span><span class="ba-tag r">改造前</span>
+        <div class="ba-line"></div>
+        <span class="ba-knob"><i>▶</i><i>▶</i></span>
+        <span class="ba-cue">向右拖曳，看改造後 →</span>
+      </div>
+      <p class="ba-hint">${esc(s.renovation.hint)}</p>
+      <div class="ba-tabs">${s.renovation.pairs.map((p,i)=>`<button class="ba-tab${i?"":" on"}" data-ba="${i}"><img src="${esc(p.after)}" alt=""><span>${esc(p.name)}</span></button>`).join("")}</div>
+    </div>` : ""}
     ${s.experience ? `<div class="exp-card">
       <div class="exp-txt"><h3>${esc(s.experience.title)}</h3><p>${esc(s.experience.description)}</p>
         <button class="exp-go" id="exp-open">開始體驗 →</button></div>
@@ -959,6 +1008,23 @@ function renderVideo(){
     box.innerHTML = `<img src="${esc(v.poster)}" alt="">` + (ytUrl ? `<div class="offline"><div class="qr">${qrSvg(ytUrl)}</div><div><b>目前沒有網路</b>用手機掃描 QR Code<br>就能觀看完整影片</div></div>` : "");
   }
 }
+/* 空間改造前後：拖曳比較 */
+(function(){
+  const R = D.intro.renovation; if(!R) return;
+  document.addEventListener("pointerdown", ev=>{
+    const ba = ev.target.closest && ev.target.closest("#ba"); if(!ba) return;
+    const set = x=>{ const r = ba.getBoundingClientRect(); const p = Math.max(0, Math.min(100, (x - r.left) / r.width * 100)); ba.style.setProperty("--p", p + "%"); };
+    ba.classList.remove("hint"); set(ev.clientX);
+    const mv = e=>set(e.clientX), up = ()=>{ removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); };
+    addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up);
+  });
+  document.addEventListener("click", ev=>{
+    const t = ev.target.closest && ev.target.closest(".ba-tab"); if(!t) return;
+    const p = R.pairs[+t.dataset.ba], ba = $("#ba"); if(!ba) return;
+    ba.querySelector(".ba-before").src = p.before; ba.querySelector(".ba-after").src = p.after; ba.style.setProperty("--p","0%"); ba.classList.add("hint");
+    document.querySelectorAll(".ba-tab").forEach(b=>b.classList.toggle("on", b===t));
+  });
+})();
 window.addEventListener("online",renderVideo); window.addEventListener("offline",renderVideo);
 function stopVideo(){ const vid=$("#vbox video"); if(vid){vid.pause();vid.currentTime=0;} if($("#vbox iframe")) renderVideo(); }
 
@@ -1192,10 +1258,15 @@ let closeExhibit = ()=>{};
   $("#curator").innerHTML = topbar("curator") + `<div class="scroller">
     ${head(s,"var(--coral)")}
     <p class="lead">${esc(s.description)}</p>
-    <h3 class="blk" style="color:var(--coral)">合作單位</h3>
+    <div class="duo">
+      <button class="duo-c a" data-jump="cur-partners"><b>${s.partners.length}位</b><span>跨界策展人</span></button>
+      <span class="duo-x">×</span>
+      <button class="duo-c b" data-jump="cur-fairs"><b>虛實整合</b><span>書籍策展</span></button>
+    </div>
+    <h3 class="blk" id="cur-partners" style="color:var(--coral)">合作單位</h3>
     <div class="plist">${s.partners.map(p=>`
       <div class="pt"><span class="mo">${esc(p.month)}</span><div class="pt-tx"><b>${esc(p.org)}</b><span>${esc(p.person)}</span></div></div>`).join("")}</div>
-    <h3 class="blk" style="color:var(--coral)">當期策展人書展</h3>
+    <h3 class="blk" id="cur-fairs" style="color:var(--coral)">策展人書展</h3>
     <div class="fairs">${s.bookFairs.map((b,i)=>`
       <div class="fair">
         ${b.poster?`<button class="poster" data-photo="fairs" data-i="${i}"><img src="${esc(b.poster)}" alt="" loading="lazy"><span class="zoom">⤢ 看海報</span></button>`:""}
@@ -1212,6 +1283,9 @@ let closeExhibit = ()=>{};
       <button data-link="${link(n.title,n.media+"　"+n.date,n.url)}"><div class="meta">${esc(n.media)}<br>${esc(n.date)}</div><div class="t"><span class="web-title">${esc(n.title)}</span></div><span class="qr-tag off-only">▦ 掃描閱讀</span></button>`).join("")}</div>
   </div>`;
   GROUPS._links = LINKS;
+  $("#curator").addEventListener("click", ev=>{ const j = ev.target.closest("[data-jump]"); if(!j) return;
+    const t = document.getElementById(j.dataset.jump), sc = $("#curator .scroller");
+    if(t && sc) sc.scrollTo({ top: t.offsetTop - 20, behavior: "smooth" }); });
 })();
 
 /* ---------- 3. 閱讀聖誕樹活動 ---------- */
@@ -1324,6 +1398,7 @@ function show(id){
   closeAll(); if(current!=="home" && id!==current) stopVideo();
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
   const sc = $("#"+id+" .scroller"); if(sc) sc.scrollTop = 0;
+  const ba = $("#ba"); if(ba && id!==current){ ba.style.setProperty("--p","0%"); ba.classList.add("hint"); }   // 回到改造前、箭頭重新閃爍
   current = id;
   slidesPause(id!=="home");
   document.querySelectorAll(".act-main video").forEach(v=>{ if(id==="extension"){ const r=v.play(); if(r) r.catch(()=>{}); } else v.pause(); });

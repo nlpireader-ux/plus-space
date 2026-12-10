@@ -61,6 +61,16 @@ window.KIOSK_DATA = {
        books：選書師推薦書目（來自「選書師.xlsx」）。cover 放書封圖檔，例：assets/books/54579.jpg；空白時會自動產生文字書封
        theme：主題方塊分類（目前有「選書師推薦」「親子共讀」；選書師推薦會列出全部書目）
        trial：「試讀電子書」書單。pages 放內頁圖檔（依順序），空白時顯示範例內頁 */
+    /* 空間改造前後：before 改造前、after 改造後（左右拖曳比較） */
+    renovation: {
+      title: "空間改造前後",
+      hint: "把左側的箭頭往右拖曳，看看空間改造後的樣子",
+      pairs: [
+        { name: "數位共感閱讀展區", before: "assets/reno/r1.jpg", after: "assets/reno/r4.jpg" },
+        { name: "3D 時光機",         before: "assets/reno/r2.jpg", after: "assets/reno/r5.jpg" },
+        { name: "靈感窗",            before: "assets/reno/r3.jpg", after: "assets/reno/r6.jpg" }
+      ]
+    },
     experience: {
       title: "體驗共創境 Let's Login 電子書展件",
       description: "模擬數位共創境現場的電子書展件：點主題方塊或書封看書及介紹，再用手機掃描 QR Code，就能用 iLib Reader 借回家讀。",
@@ -170,18 +180,21 @@ window.KIOSK_DATA = {
       { month: "11月", org: "大塊文化出版股份有限公司",      person: "郝明義董事長" },
       { month: "12月", org: "交通部觀光署",                  person: "陳玉秀署長" }
     ],
-    /* 當期策展人書展：點海報看大圖，點書展名稱開啟書展網頁（沒網路時顯示 QR Code） */
+    /* 策展人書展：url 尾數就是書展編號（https://ebook.nlpi.edu.tw/exhibitions/編號） */
     bookFairs: [
-      { title: "在變動時代裡 保持內心的恆亮", curator: "郝明義", role: "大塊文化出版股份有限公司董事長",
-        note: "在變動時代裡和讀者一起尋找並保持內心的恆亮", poster: "assets/fairs/fair-1.jpg", url: "https://ebook.nlpi.edu.tw/exhibitions/191" },
-      { title: "先書而後AI！我們用書創造AI", curator: "林福益", role: "城邦媒體集團、書虫公司總經理",
-        note: "呈現「AI的強大」與「書本的底蘊」之間的對話", poster: "assets/fairs/fair-2.jpg", url: "https://ebook.nlpi.edu.tw/exhibitions/220" },
-      { title: "登入《藝想世界》：即刻進入你的藝術新宇宙！", curator: "陳貺怡", role: "國立臺灣美術館館長",
-        note: "帶你閱覽跨越時空的藝術探索", poster: "assets/fairs/fair-3.jpg", url: "https://ebook.nlpi.edu.tw/exhibitions/224" },
-      { title: "從產地到餐桌的食農風景", curator: "陳駿季", role: "農業部部長",
-        note: "以土地的筆觸，寫下食物的故事", poster: "assets/fairs/fair-4.jpg", url: "https://ebook.nlpi.edu.tw/exhibitions/219" },
-      { title: "書寫旅圖的台灣觀光100亮點", curator: "陳玉秀", role: "交通部觀光署署長",
-        note: "以數位閱讀為引，走入地方體驗真實風景", poster: "assets/fairs/fair-5.jpg", url: "https://ebook.nlpi.edu.tw/exhibitions/225" }
+      {"title": "用繪本擁抱自己：世界再忙，也要聽心裡的故事", "curator": "馬湘萍", "role": "國立公共資訊圖書館館長", "note": "永遠要開創自己的讀家時光", "poster": "assets/fairs/196.jpg", "url": "https://ebook.nlpi.edu.tw/exhibitions/196"},
+      {"title": "登入《藝想世界》：即刻進入你的藝術新宇宙！", "curator": "陳貺怡", "role": "國立臺灣美術館館長", "note": "每本藝術圖書、每位藝術家與作品，都是一個個奇妙的故事線", "poster": "assets/fairs/191.jpg", "url": "https://ebook.nlpi.edu.tw/exhibitions/191"},
+      {"title": "抱歉了AI，這是「人類」才寫得出來的書", "curator": "王聰威", "role": "聯經出版公司副總經理", "note": "思考，就是最好的品味", "poster": "assets/fairs/190.jpg", "url": "https://ebook.nlpi.edu.tw/exhibitions/190"},
+      {"title": "經典永遠新鮮，越需要不變的底層邏輯", "curator": "趙政岷", "role": "時報文化出版集團董事長", "note": "閱讀經典圖書能得到的知識、智慧與感動，從不消褪", "poster": "assets/fairs/189.jpg", "url": "https://ebook.nlpi.edu.tw/exhibitions/189"},
+      {"title": "你的下一份工作，AI 還沒發明", "curator": "劉秀貞", "role": "勞動部勞動力發展署中彰投分署分署長", "note": "在變動的勞動市場中，透過閱讀持續進行與跨域學習", "poster": "assets/fairs/216.jpg", "url": "https://ebook.nlpi.edu.tw/exhibitions/216"},
+      {"title": "見證奇幻自然的動物奧運會", "curator": "黃文山", "role": "國立自然科學博物館館長", "note": "將自然奇觀轉譯為科學思維，在書頁間開啟一場無止盡的探索旅程", "poster": "assets/fairs/208.jpg", "url": "https://ebook.nlpi.edu.tw/exhibitions/208"},
+      {"title": "破解演算法的自然思維", "curator": "張瑩瑩", "role": "讀書共和國出版集團總經理", "note": "跨越文字與視覺、兼顧理性思考與靈魂安頓的宏觀視野", "poster": "assets/fairs/214.jpg", "url": "https://ebook.nlpi.edu.tw/exhibitions/214"},
+      {"title": "用閱讀把真實的世界交到孩子手上", "curator": "李黨", "role": "遠見天下文化出版股份有限公司總編輯", "note": "讓孩子變得更有感受力、判斷力：涵養 AI 時代最核心的能力", "poster": "assets/fairs/188.jpg", "url": "https://ebook.nlpi.edu.tw/exhibitions/188"},
+      {"title": "修復時光的影像典藏", "curator": "杜麗琴", "role": "國家電影及視聽文化中心執行長", "note": "從文字中讀出畫外音，從影像中翻閱時代感", "poster": "assets/fairs/230.jpg", "url": "https://ebook.nlpi.edu.tw/exhibitions/230"},
+      {"title": "從產地到餐桌的食農風景", "curator": "陳駿季", "role": "農業部部長", "note": "以土地的筆觸，寫下食物的故事", "poster": "assets/fairs/fair-4.jpg", "url": "https://ebook.nlpi.edu.tw/exhibitions/224"},
+      {"title": "先書而後AI！我們用書創造AI", "curator": "林福益", "role": "城邦媒體集團、書虫公司總經理", "note": "呈現「AI的強大」與「書本的底蘊」之間的對話", "poster": "assets/fairs/219.jpg", "url": "https://ebook.nlpi.edu.tw/exhibitions/219"},
+      {"title": "在變動時代裡 保持內心的恆亮", "curator": "郝明義", "role": "大塊文化出版股份有限公司董事長", "note": "在變動時代裡和讀者一起尋找並保持內心的恆亮", "poster": "assets/fairs/fair-1.jpg", "url": "https://ebook.nlpi.edu.tw/exhibitions/220"},
+      {"title": "書寫旅圖的台灣觀光100亮點", "curator": "陳玉秀", "role": "交通部觀光署署長", "note": "以數位閱讀為引，走入地方體驗真實風景", "poster": "assets/fairs/225.jpg", "url": "https://ebook.nlpi.edu.tw/exhibitions/225"}
     ],
     /* 現場照片：照 { src: "assets/檔名.jpg", caption: "說明" } 格式往下加 */
     photos: [
@@ -222,7 +235,9 @@ window.KIOSK_DATA = {
           { src: "assets/xmas/site-1.jpg", caption: "靈感拼圖：寄往未來的聖誕魔法" },
           { src: "assets/xmas/site-2.jpg", caption: "閱讀聖誕樹互動螢幕" },
           { src: "assets/xmas/site-3.jpg", caption: "寄往未來的聖誕魔法 AI 共創作品" },
-          { src: "assets/xmas/site-4.jpg", caption: "靈感窗裡的閱讀聖誕樹" }
+          { src: "assets/xmas/site-4.jpg", caption: "靈感窗裡的閱讀聖誕樹" },
+          { src: "assets/xmas/site-5.jpg", caption: "小朋友在閱讀聖誕樹前拆開書禮物" },
+          { src: "assets/xmas/site-6.jpg", caption: "小朋友欣賞寄往未來的聖誕魔法"  }
         ],
         main: {
           video: "videos/xmas.mp4",
