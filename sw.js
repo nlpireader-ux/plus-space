@@ -1,6 +1,6 @@
 /* 離線快取：第一次連網開啟時，把整個導覽（含照片、影片）存到平板裡，之後沒網路也能使用。
    更新內容後，請把下面的 VERSION 改成新的值（例如日期），平板下次連網開啟時就會自動更新。 */
-const VERSION = "plus-space-20261210-1753";
+const VERSION = "plus-space-20261212-1140";
 const FILES = [
   "./",
   "index.html",

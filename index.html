@@ -455,8 +455,9 @@
   .ba.hint .ba-cue{opacity:1;animation:baBlink 1.6s ease-in-out infinite}
   .ba-tag{position:absolute;top:14px;padding:6px 14px;border-radius:99px;font-size:clamp(14px,1.6vw,17px);font-weight:700;color:#fff;background:rgba(20,20,40,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none;transition:opacity .25s}
   .ba-tag.l{left:14px;background:rgba(110,80,230,.8)} .ba-tag.r{right:14px}
-  .ba.hint .ba-tag.l{opacity:0}
-  .ba:not(.hint) .ba-tag.r{opacity:0}
+  .ba .ba-tag.l{opacity:0} .ba.is-after .ba-tag.l{opacity:1} .ba.is-after .ba-tag.r{opacity:0}   /* 拉過一半顯示「改造後」，拉回來顯示「改造前」 */
+  .ba.wow .ba-after{animation:baWow .9s ease-out}
+  @keyframes baWow{0%{filter:brightness(1.35) saturate(1.2)}100%{filter:none}}
   .ba-before{filter:grayscale(.65) brightness(.72) contrast(.95)}
   .ba-hint{text-align:center;margin:10px 0 4px;font-size:15px;opacity:.8}
   .ba-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
@@ -1010,10 +1011,25 @@ function renderVideo(){
 }
 /* 空間改造前後：拖曳比較 */
 (function(){
+  /* 煥然一新音效：用瀏覽器即時合成（不需音檔、離線可用）——上行琶音＋閃亮泛音 */
+  let AC = null;
+  function audioUnlock(){ try{ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === "suspended") AC.resume(); }catch(_){ } }
+  function chime(){
+    if(!AC) return; const t0 = AC.currentTime + .02, out = AC.createGain(); out.gain.value = .5; out.connect(AC.destination);
+    const note = (f, t, d, type, v)=>{ const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .05); };
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f,i)=>{ note(f, t0 + i*.07, 1.1, "triangle", .22); note(f*2, t0 + i*.07, .6, "sine", .06); });
+    [2093, 2637, 3136, 2349, 2794].forEach((f,i)=>note(f, t0 + .38 + i*.06, .5, "sine", .05));   // 閃亮的小星星聲
+  }
   const R = D.intro.renovation; if(!R) return;
   document.addEventListener("pointerdown", ev=>{
     const ba = ev.target.closest && ev.target.closest("#ba"); if(!ba) return;
-    const set = x=>{ const r = ba.getBoundingClientRect(); const p = Math.max(0, Math.min(100, (x - r.left) / r.width * 100)); ba.style.setProperty("--p", p + "%"); };
+    const set = x=>{ const r = ba.getBoundingClientRect(); const p = Math.max(0, Math.min(100, (x - r.left) / r.width * 100)); ba.style.setProperty("--p", p + "%");
+      ba.classList.toggle("is-after", p >= 50);
+      if(p >= 70 && ba.dataset.armed !== "0"){ ba.dataset.armed = "0"; chime(); ba.classList.remove("wow"); void ba.offsetWidth; ba.classList.add("wow"); }   // 拉開到七成：煥然一新音效
+      if(p <= 30) ba.dataset.armed = "1"; };   // 拉回三成以下，下次再拉開會再響
+    audioUnlock();
     ba.classList.remove("hint"); set(ev.clientX);
     const mv = e=>set(e.clientX), up = ()=>{ removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); };
     addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up);
@@ -1021,7 +1037,7 @@ function renderVideo(){
   document.addEventListener("click", ev=>{
     const t = ev.target.closest && ev.target.closest(".ba-tab"); if(!t) return;
     const p = R.pairs[+t.dataset.ba], ba = $("#ba"); if(!ba) return;
-    ba.querySelector(".ba-before").src = p.before; ba.querySelector(".ba-after").src = p.after; ba.style.setProperty("--p","0%"); ba.classList.add("hint");
+    ba.querySelector(".ba-before").src = p.before; ba.querySelector(".ba-after").src = p.after; ba.style.setProperty("--p","0%"); ba.classList.add("hint"); ba.classList.remove("is-after","wow"); ba.dataset.armed = "1";
     document.querySelectorAll(".ba-tab").forEach(b=>b.classList.toggle("on", b===t));
   });
 })();
@@ -1398,7 +1414,7 @@ function show(id){
   closeAll(); if(current!=="home" && id!==current) stopVideo();
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
   const sc = $("#"+id+" .scroller"); if(sc) sc.scrollTop = 0;
-  const ba = $("#ba"); if(ba && id!==current){ ba.style.setProperty("--p","0%"); ba.classList.add("hint"); }   // 回到改造前、箭頭重新閃爍
+  const ba = $("#ba"); if(ba && id!==current){ ba.style.setProperty("--p","0%"); ba.classList.add("hint"); ba.classList.remove("is-after","wow"); ba.dataset.armed = "1"; }   // 回到改造前、箭頭重新閃爍
   current = id;
   slidesPause(id!=="home");
   document.querySelectorAll(".act-main video").forEach(v=>{ if(id==="extension"){ const r=v.play(); if(r) r.catch(()=>{}); } else v.pause(); });
